@@ -5,6 +5,30 @@ Real World Use Cases of Singleton Pattern:
 
 Enum Singleton:
 
+@Autowired doesn't work on an enum singleton. Spring only processes @Autowired on objects it creates, and the JVM creates the enum's INSTANCE, so Spring never injects into it.
+
+public enum TenantRegistryEnum {
+    INSTANCE;
+
+    @Autowired
+    private TenantRepository tenantRepository;   // stays null, nothing is injected
+}   // because instance creates by jvm, and it never reaches to create by spring.
+
+
+is here object created by spring will helps to store that tenantRepository object?
+
+Yes. The TenantRegistry object created by Spring has a field (a slot), and that slot stores a reference to the TenantRepository object. Spring is the one that puts it there.
+@Component
+public class TenantRegistry {
+
+    @Autowired
+    private TenantRepository tenantRepository;   // slot inside the TenantRegistry object
+}
+
+// if jvm loads the instance first,it never reaches the spring,coz spring needs to inject the object which is already spring created object,but here jvm created it so.
+
+// even if we mention both @component( which helps to create object/Instance) and INSTANCE for enum ,first jvm loads and creates jvm loaded instance,and never reaches to @component instance and injection also not possible.
+
 Disadvantages with enum:
 1. Cant be final as enum runs first with non argumented construtor, to solve issue of final assigiing ,we should mention direct value of final or we have to mention new in the constructor for refering class.
 
