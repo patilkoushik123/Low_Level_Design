@@ -29,6 +29,9 @@ public class TenantRegistry {
 
 // even if we mention both @component( which helps to create object/Instance) and INSTANCE for enum ,first jvm loads and creates jvm loaded instance,and never reaches to @component instance and injection also not possible.
 
+//We don't put @Component on an enum because @Component tells Spring to create the object itself, and Java doesn't let anyone except the JVM create an enum's instances. Even though if we dont keep single instance in enum it wont reach spring,just signifies no object created. one rule= enum must initiate objects by jvm non other.
+//only the JVM creates enum objects, and it creates exactly one per constant, at class loading.
+
 Disadvantages with enum:
 1. Cant be final as enum runs first with non argumented construtor, to solve issue of final assigiing ,we should mention direct value of final or we have to mention new in the constructor for refering class.
 
