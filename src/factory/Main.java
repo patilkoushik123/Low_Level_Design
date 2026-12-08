@@ -6,7 +6,6 @@ public class Main {
 
         NotifyService ns = new NotifyService();
 
-        ns.emailNotifications();
-        ns.smsNotifications();
+      ns.sendNotification();
     }
 }

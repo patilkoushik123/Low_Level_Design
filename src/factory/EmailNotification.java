@@ -1,6 +1,6 @@
 package factory;
 
-public class EmailNotification {
+public class EmailNotification implements Notification{
  public void send() {
 	 System.out.println("Email Notification");
  }
